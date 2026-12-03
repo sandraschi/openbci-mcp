@@ -1,0 +1,9 @@
+INFO:     Started server process [211368]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:10759 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64470 - "WebSocket /api/ws/eeg" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:53432 - "WebSocket /api/ws/eeg" [accepted]
+INFO:     connection open
