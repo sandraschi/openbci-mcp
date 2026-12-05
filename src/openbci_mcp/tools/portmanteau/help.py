@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastmcp.tools import ToolResult
 from pydantic import Field
 
+from openbci_mcp.board_catalog import build_board_capabilities
 from openbci_mcp.mcp_app import mcp
+
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+_DOCS = _REPO_ROOT / "docs"
 
 TOOL_CATALOG = [
     {
@@ -42,8 +47,15 @@ TOOL_CATALOG = [
     },
     {
         "name": "openbci_help",
-        "operations": ["overview", "quickstart", "ports"],
-        "description": "This help tool",
+        "operations": [
+            "overview",
+            "quickstart",
+            "ports",
+            "fantasy",
+            "cyton_checklist",
+            "capabilities_guide",
+        ],
+        "description": "Discovery, fantasy lane, and capability docs",
     },
     {
         "name": "openbci_shutdown",
@@ -53,10 +65,27 @@ TOOL_CATALOG = [
 ]
 
 
+def _read_doc(filename: str) -> str:
+    path = _DOCS / filename
+    if path.is_file():
+        return path.read_text(encoding="utf-8")
+    bundled = Path(__file__).resolve().parents[2] / "bundled_docs" / filename
+    if bundled.is_file():
+        return bundled.read_text(encoding="utf-8")
+    return f"# Missing doc\n\nExpected `{filename}` under docs/."
+
+
 @mcp.tool(version="1.0.0", app=True)
 async def openbci_help(
     operation: Annotated[
-        Literal["overview", "quickstart", "ports"],
+        Literal[
+            "overview",
+            "quickstart",
+            "ports",
+            "fantasy",
+            "cyton_checklist",
+            "capabilities_guide",
+        ],
         Field(description="Help section to display."),
     ] = "overview",
 ) -> ToolResult:
@@ -67,14 +96,17 @@ async def openbci_help(
     - overview: Tool catalog and board keys.
     - quickstart: Typical Cyton USB workflow.
     - ports: Fleet port assignments.
+    - fantasy: Full-tilt persona doc (humor lane + honest substrate).
+    - cyton_checklist: First real Cyton session steps.
+    - capabilities_guide: Sensor/capability reference summary.
 
     ## Return Format
     ``{"success": True, "message": str, "markdown": str, "tools": [...]}``.
 
     ## Examples
     ``openbci_help()`` -> full catalog.
-    ``openbci_help(operation="quickstart")`` -> Cyton USB steps.
-    ``openbci_help(operation="ports")`` -> 10758/10759 assignments.
+    ``openbci_help(operation="fantasy")`` -> skullcap opera manifesto.
+    ``openbci_help(operation="capabilities_guide")`` -> boards + electrode systems.
     """
     if operation == "ports":
         text = (
@@ -99,12 +131,34 @@ async def openbci_help(
         )
         return ToolResult(content={"success": True, "message": "Cyton quickstart", "markdown": text})
 
+    if operation == "fantasy":
+        text = _read_doc("FANTASY_FULL_TILT.md")
+        return ToolResult(content={"success": True, "message": "Fantasy full tilt", "markdown": text})
+
+    if operation == "cyton_checklist":
+        text = _read_doc("FIRST_CYTON_SESSION.md")
+        return ToolResult(content={"success": True, "message": "First Cyton checklist", "markdown": text})
+
+    if operation == "capabilities_guide":
+        catalog = build_board_capabilities()
+        text = _read_doc("SENSOR_CAPABILITIES.md")
+        return ToolResult(
+            content={
+                "success": True,
+                "message": f"Capabilities schema v{catalog.get('schema_version', 1)}",
+                "markdown": text,
+                "catalog": catalog,
+            }
+        )
+
     text = (
         "# openbci-mcp\n\n"
         "BrainFlow-backed MCP server for OpenBCI Cyton, Ganglion, Galea, synthetic, and streaming boards.\n\n"
         "## Tools\n"
         + "\n".join(f"- **{t['name']}**: {t['description']} ({', '.join(t['operations'])})" for t in TOOL_CATALOG)
-        + "\n\n## Env\n"
+        + "\n\n## Help ops\n"
+        "- fantasy, cyton_checklist, capabilities_guide\n"
+        "- Resource: openbci://boards/capabilities (schema v2)\n\n## Env\n"
         "- OPENBCI_SERIAL_PORT, OPENBCI_BOARD_ID, OPENBCI_MCP_PORT\n"
     )
     return ToolResult(

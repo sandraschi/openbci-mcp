@@ -99,7 +99,11 @@ TOOL_CATALOG = [
         ],
     },
     {"name": "agentic_openbci_workflow", "type": "agentic", "operations": ["workflow"]},
-    {"name": "openbci_help", "type": "portmanteau", "operations": ["overview", "quickstart", "ports"]},
+    {
+        "name": "openbci_help",
+        "type": "portmanteau",
+        "operations": ["overview", "quickstart", "ports", "fantasy", "cyton_checklist", "capabilities_guide"],
+    },
     {"name": "openbci_shutdown", "type": "tool", "operations": ["shutdown"]},
 ]
 
@@ -158,13 +162,18 @@ async def api_capabilities(_: Request) -> JSONResponse:
     settings = load_settings()
     catalog = board_capabilities()
     boards = catalog["boards"]
+    personas = catalog.get("fantasy_personas") or []
     return JSONResponse(
         {
             "success": True,
             "service": "openbci-mcp",
             "version": "0.1.0",
+            "schema_version": catalog.get("schema_version", 1),
             "tools": TOOL_CATALOG,
             "boards": boards,
+            "electrode_systems": catalog.get("electrode_systems"),
+            "fantasy_personas": personas,
+            "integration": catalog.get("integration"),
             "ports": {
                 "frontend": 10758,
                 "backend": settings.port,
@@ -172,7 +181,9 @@ async def api_capabilities(_: Request) -> JSONResponse:
             },
             "health": "/health",
             "docs": "/api/help",
-            "message": f"{len(TOOL_CATALOG)} tools, {len(boards)} board profiles",
+            "message": (
+                f"{len(TOOL_CATALOG)} tools, {len(boards)} board profiles, {len(personas)} fantasy personas (docs lane)"
+            ),
         }
     )
 

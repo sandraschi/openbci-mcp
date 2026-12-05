@@ -21,9 +21,9 @@ Use this server to acquire and analyze EEG from OpenBCI hardware through BrainFl
 | `openbci_help` | overview, quickstart, ports |
 | `openbci_shutdown` | graceful shutdown (grace_ms) |
 
-Resource: `openbci://boards/capabilities` — BrainFlow board id, EEG channel count,
-transport (serial/ble/udp/none), units (microvolts), sampling rate. Null fields mean
-"read `status` after connect", never defaults to trust.
+Resource: `openbci://boards/capabilities` (schema v2) — boards, modalities, electrode systems,
+LSL hints, fantasy personas (docs lane). Null fields mean read `status` after connect.
+Help: `openbci_help(operation='fantasy'|'cyton_checklist'|'capabilities_guide')`.
 
 ## Workflow 1 — Typical Cyton session
 

@@ -9,9 +9,12 @@ What do you want?
 │
 ├─ Calm / focus / meditation feedback     → NEUROFEEDBACK.md
 ├─ Look cool while wearing sensors        → WEARABLE_STYLING.md
+├─ Meme demo / pit lane / skullcap opera   → FANTASY_FULL_TILT.md (openbci_help fantasy)
 ├─ VR, art, lights, music reacts to brain → VR_CREATIVE.md + OSC_INTEGRATION.md
-├─ Move cursor / click / assistive UI     → BCI_CONTROL.md
+├─ Move cursor / click / assistive UI     → BCI_CONTROL.md + LSL_CLASSIFIER_GLUE.md
 ├─ Combine fist/wrist + brain signals     → HYBRID_EMG_EEG.md
+├─ First real USB session checklist       → FIRST_CYTON_SESSION.md
+├─ Machine-readable caps / Galea modalities → SENSOR_CAPABILITIES.md + openbci://boards/capabilities
 └─ Research, logging, MCP automation      → TOOLS.md + DEVELOPMENT.md
 ```
 

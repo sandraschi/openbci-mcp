@@ -27,6 +27,10 @@ DOC_INDEX: dict[str, str] = {
     "troubleshooting": "TROUBLESHOOTING.md",
     "osc": "OSC_INTEGRATION.md",
     "skill": "SKILL.md",
+    "fantasy": "FANTASY_FULL_TILT.md",
+    "cyton_checklist": "FIRST_CYTON_SESSION.md",
+    "lsl_glue": "LSL_CLASSIFIER_GLUE.md",
+    "sensor_caps": "SENSOR_CAPABILITIES.md",
 }
 
 
@@ -71,6 +75,10 @@ async def api_help_index(_: Request) -> JSONResponse:
                 "troubleshooting": "Troubleshooting",
                 "osc": "OSC Integration",
                 "skill": "Agent Skill",
+                "fantasy": "Fantasy full tilt (skullcap opera)",
+                "cyton_checklist": "First Cyton session",
+                "lsl_glue": "LSL and classifier glue",
+                "sensor_caps": "Sensor capabilities reference",
             },
             "webapp_port": 10758,
             "backend_port": 10759,

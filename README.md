@@ -10,7 +10,7 @@ React 19 + Vite + TailwindCSS + react-router dashboard (`web_sota/`), Tauri 2 na
 ## Features
 
 - Portmanteau MCP tools: board connect, stream, signal processing, export, OSC triggers, shutdown
-- Machine-readable board capabilities: `openbci://boards/capabilities` resource
+- Machine-readable capabilities v2: boards, electrode systems, LSL hints, fantasy personas (`openbci://boards/capabilities`)
 - Prompt templates: `openbci-quickstart`, `openbci-osc-recipe`
 - REST + WebSocket dashboard with live EEG trace and band power
 - Cyton (serial), Ganglion (BLE), Galea, synthetic, and GUI streaming board modes
@@ -26,7 +26,7 @@ React 19 + Vite + TailwindCSS + react-router dashboard (`web_sota/`), Tauri 2 na
 | `openbci_export` | streamer_add, streamer_file, streamer_multicast |
 | `openbci_trigger` | send_osc, list_rules, add_rule, remove_rule, evaluate, history, fire_test |
 | `agentic_openbci_workflow` | multi-step sampling workflow |
-| `openbci_help` | overview, quickstart, ports |
+| `openbci_help` | overview, quickstart, ports, fantasy, cyton_checklist, capabilities_guide |
 | `openbci_shutdown` | graceful shutdown |
 
 Every tool returns `{success, message, ...}`. Trigger timing is a fixed 10 Hz hop —
@@ -90,6 +90,10 @@ Backend 10759 (REST + MCP HTTP `/mcp` + WebSocket), frontend 10758. OSC out 127.
 | Guide | Topic |
 |-------|--------|
 | [Onboarding](docs/ONBOARDING.md) | First run, synthetic probe, pitfalls |
+| [Fantasy full tilt](docs/FANTASY_FULL_TILT.md) | Skullcap opera, personas, honest footer |
+| [First Cyton session](docs/FIRST_CYTON_SESSION.md) | Real hardware checklist |
+| [Sensor capabilities](docs/SENSOR_CAPABILITIES.md) | Caps, Galea modalities, schema v2 |
+| [LSL / classifier glue](docs/LSL_CLASSIFIER_GLUE.md) | Host-side decoding, example loop |
 | [Usage scenarios](docs/USAGE_SCENARIOS.md) | Master index — pick your path |
 | [Wearable styling](docs/WEARABLE_STYLING.md) | Helmet, cap, superbike look, cable routing |
 | [Neurofeedback](docs/NEUROFEEDBACK.md) | Alpha, zen, focus meters |

@@ -14,6 +14,8 @@ def test_help_index_and_doc() -> None:
     body = index.json()
     assert body["success"] is True
     assert "overview" in body["docs"]
+    assert "fantasy" in body["docs"]
+    assert "sensor_caps" in body["docs"]
 
     doc = client.get("/api/help/overview")
     assert doc.status_code == 200
