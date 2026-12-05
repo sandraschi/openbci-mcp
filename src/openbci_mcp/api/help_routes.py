@@ -31,6 +31,7 @@ DOC_INDEX: dict[str, str] = {
     "cyton_checklist": "FIRST_CYTON_SESSION.md",
     "lsl_glue": "LSL_CLASSIFIER_GLUE.md",
     "sensor_caps": "SENSOR_CAPABILITIES.md",
+    "promo": "PROMO_DEMO.md",
 }
 
 
@@ -79,6 +80,7 @@ async def api_help_index(_: Request) -> JSONResponse:
                 "cyton_checklist": "First Cyton session",
                 "lsl_glue": "LSL and classifier glue",
                 "sensor_caps": "Sensor capabilities reference",
+                "promo": "60s demo shot list (Phase 2)",
             },
             "webapp_port": 10758,
             "backend_port": 10759,

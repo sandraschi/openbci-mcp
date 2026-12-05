@@ -1,5 +1,9 @@
 # openbci-mcp
 
+**Read your mind** — FastMCP server and dashboard for **OpenBCI** via **BrainFlow**.
+*Terms: mind within 2 cm of electrodes; Morse optional; gel sold separately.*
+No hardware yet? Run the [60s synthetic demo](docs/PROMO_DEMO.md): `powershell -File scripts/promo/sixty-second-synthetic.ps1`
+
 FastMCP MCP server and web dashboard for **OpenBCI** hardware via **BrainFlow**.
 
 ## Stack

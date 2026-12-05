@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-05 (fantasy + promotion)
+
+- Capabilities schema v2: modalities, electrode systems, fantasy personas, LSL/arXiv integration hints (`board_catalog.py`, `openbci://boards/capabilities`).
+- Docs: FANTASY_FULL_TILT, FIRST_CYTON_SESSION, LSL_CLASSIFIER_GLUE, SENSOR_CAPABILITIES, PROMO_DEMO; Help API + `openbci_help` ops `fantasy`, `cyton_checklist`, `capabilities_guide`.
+- Example: `scripts/examples/fusion_host_loop.py`, recordable `scripts/promo/sixty_second_synthetic.py`.
+
 ## 0.1.0 — 2026-10-10 (assfix)
 
 - Security: CORS `allow_origins=["*"]` replaced with explicit origins + Tailnet/LAN regex + Tauri schemes; bare `/mcp` path rewrite middleware.

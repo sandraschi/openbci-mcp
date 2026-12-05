@@ -21,6 +21,9 @@ web_sota/dist/
 .DS_Store
 Thumbs.db
 
+# Runtime logs (local backend)
+logs/
+
 # Recordings
 recordings/
 *.csv

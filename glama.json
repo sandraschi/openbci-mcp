@@ -1,9 +1,9 @@
 {
   "name": "openbci-mcp",
-  "description": "OpenBCI brain-computer interface MCP server with BrainFlow and SOTA web dashboard",
+  "description": "Read your mind (terms apply): OpenBCI/BrainFlow MCP server, capabilities v2, synthetic zero-hardware demo, skullcap-friendly docs lane",
   "category": "hardware",
   "tags": ["openbci", "eeg", "brainflow", "bci", "mcp"],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tools": [
     "openbci_board",
     "openbci_stream",
