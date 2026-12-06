@@ -18,12 +18,13 @@ Use this server to acquire and analyze EEG from OpenBCI hardware through BrainFl
 | `openbci_export` | streamer_add, streamer_file, streamer_multicast |
 | `openbci_trigger` | send_osc, list_rules, add_rule, remove_rule, evaluate, history, fire_test |
 | `agentic_openbci_workflow` | multi-step sampling workflow (needs MCP client with sampling) |
-| `openbci_help` | overview, quickstart, ports |
+| `openbci_help` | overview, quickstart, ports, fantasy, cyton_checklist, capabilities_guide, full_dive_north_star, full_dive_implications |
+| `openbci_fantasy` | list_personas, get_session, set_session, launch_dive |
 | `openbci_shutdown` | graceful shutdown (grace_ms) |
 
 Resource: `openbci://boards/capabilities` (schema v2) — boards, modalities, electrode systems,
 LSL hints, fantasy personas (docs lane). Null fields mean read `status` after connect.
-Help: `openbci_help(operation='fantasy'|'cyton_checklist'|'capabilities_guide')`.
+Help: `openbci_help(operation='fantasy'|'cyton_checklist'|'capabilities_guide'|'full_dive_north_star'|'full_dive_implications')`.
 
 ## Workflow 1 — Typical Cyton session
 

@@ -18,6 +18,7 @@ WEBAPP_PATHS = (
     "/skill",
     "/triggers",
     "/dashboard",
+    "/dive",
 )
 
 

@@ -8,6 +8,8 @@ Turn band power and events into **visible, audible, shareable** experiences—wh
 - **Latency ~100 ms** is fine for mood, lighting, avatar parameters—not for competitive FPS aim.
 - **OSC** is the lingua franca of VR, VJ, and stage tools—`openbci-mcp` triggers map cleanly.
 
+**Full Dive (anime sense):** Today that is `/dive` + honest EEG meters, not NerveGear. Read [FULL_DIVE_NORTH_STAR.md](FULL_DIVE_NORTH_STAR.md) before you promise jack-in VR to an audience.
+
 ## Architecture
 
 ```

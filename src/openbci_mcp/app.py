@@ -21,6 +21,7 @@ from starlette.websockets import WebSocket, WebSocketDisconnect
 from openbci_mcp import prompts as _prompts  # noqa: F401  (registers openbci-quickstart, openbci-osc-recipe)
 from openbci_mcp import resources  # noqa: F401  (registers openbci://boards/capabilities)
 from openbci_mcp.activity_log import install_log_handler, log_activity
+from openbci_mcp.api.fantasy_routes import api_fantasy_launch_post, api_fantasy_personas, api_fantasy_session
 from openbci_mcp.api.help_routes import api_help_doc, api_help_index
 from openbci_mcp.api.llm_routes import api_ai_chat, api_llm_providers
 from openbci_mcp.api.logs_routes import api_logs_clear, api_logs_export, api_logs_query, api_logs_stats
@@ -102,12 +103,28 @@ TOOL_CATALOG = [
     {
         "name": "openbci_help",
         "type": "portmanteau",
-        "operations": ["overview", "quickstart", "ports", "fantasy", "cyton_checklist", "capabilities_guide"],
+        "operations": [
+            "overview",
+            "quickstart",
+            "ports",
+            "fantasy",
+            "cyton_checklist",
+            "capabilities_guide",
+            "full_dive_north_star",
+            "full_dive_implications",
+        ],
+    },
+    {
+        "name": "openbci_fantasy",
+        "type": "portmanteau",
+        "operations": ["list_personas", "get_session", "set_session", "launch_dive"],
     },
     {"name": "openbci_shutdown", "type": "tool", "operations": ["shutdown"]},
 ]
 
 mcp_http = mcp.http_app(path="/")
+
+_LAST_BAND_POWER: dict[str, dict[str, float]] = {}
 
 
 async def health(_: Request) -> JSONResponse:
@@ -143,7 +160,12 @@ async def root(_: Request) -> JSONResponse:
 
 
 async def api_status(_: Request) -> JSONResponse:
-    return JSONResponse(get_board_manager().status_dict())
+    from openbci_mcp.fantasy_session import get_session
+
+    body = get_board_manager().status_dict()
+    body["fantasy"] = get_session()
+    body["last_band_power"] = dict(_LAST_BAND_POWER)
+    return JSONResponse(body)
 
 
 async def api_boards(_: Request) -> JSONResponse:
@@ -303,6 +325,9 @@ async def ws_eeg(websocket: WebSocket) -> None:
                 snap = mgr.get_board_data(max_samples=64)
                 band_payload = mgr.band_power(max_samples=128) if snap.get("samples", 0) >= 32 else {"bands": {}}
                 band_map = band_payload.get("bands", {})
+                if band_map:
+                    _LAST_BAND_POWER.clear()
+                    _LAST_BAND_POWER.update(band_map)
                 fired = triggers.evaluate_bands(band_map) if band_map else []
                 await websocket.send_json(
                     {
@@ -398,6 +423,9 @@ def build_app() -> Starlette:
             Route("/api/triggers", api_triggers, methods=["GET", "POST"]),
             Route("/api/skill", api_skill),
             Route("/api/skills", api_skills),
+            Route("/api/fantasy/personas", api_fantasy_personas),
+            Route("/api/fantasy/session", api_fantasy_session, methods=["GET", "POST"]),
+            Route("/api/fantasy/launch", api_fantasy_launch_post, methods=["POST"]),
             WebSocketRoute("/api/ws/eeg", ws_eeg),
             *[Route(p, redirect_to_webapp) for p in WEBAPP_PATHS],
             Mount(path, app=mcp_http),

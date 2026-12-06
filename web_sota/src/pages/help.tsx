@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { fetchJson } from "@/lib/utils";
 
@@ -18,16 +19,23 @@ type HelpDoc = {
 const DEFAULT_DOC = "overview";
 
 export function Help() {
+  const [searchParams] = useSearchParams();
+  const docFromUrl = searchParams.get("doc");
   const [index, setIndex] = useState<HelpIndex>({});
-  const [active, setActive] = useState(DEFAULT_DOC);
+  const [active, setActive] = useState(docFromUrl ?? DEFAULT_DOC);
   const [markdown, setMarkdown] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     void fetchJson<HelpIndex>("/api/help")
-      .then(setIndex)
+      .then((idx) => {
+        setIndex(idx);
+        if (docFromUrl && idx.docs?.includes(docFromUrl)) {
+          setActive(docFromUrl);
+        }
+      })
       .catch((e) => setError(String(e)));
-  }, []);
+  }, [docFromUrl]);
 
   useEffect(() => {
     setError(null);

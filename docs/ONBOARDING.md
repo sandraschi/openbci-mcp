@@ -46,4 +46,6 @@ Sanity = steps 2-5 all `success: true`. If step 4 fails, the stream is not runni
 - docs/USAGE_SCENARIOS.md (pick your path), docs/OSC_INTEGRATION.md (osc-mcp pairing), docs/NEUROFEEDBACK.md.
 - `openbci://boards/capabilities` resource (schema v2): boards, electrode systems, LSL hints, fantasy personas.
 - docs/FANTASY_FULL_TILT.md when you want the humor lane; docs/FIRST_CYTON_SESSION.md when hardware ships.
+- docs/FULL_DIVE_NORTH_STAR.md and docs/FULL_DIVE_IMPLICATIONS.md when you want the long-form Full Dive essays (help + web UI).
 - `openbci_help(operation="fantasy")` or `openbci_help(operation="cyton_checklist")` from MCP clients.
+- `openbci_help(operation="full_dive_implications")` before you tweet that EEG equals NerveGear.

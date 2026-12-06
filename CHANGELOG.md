@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 — 2026-12-06 (Full Dive)
+
+- **Docs:** `FULL_DIVE_NORTH_STAR.md` (hype vs papers, gearhead paths) and `FULL_DIVE_IMPLICATIONS.md` (essay on society/ethics when real Full Dive exists; no death-game trope). Help API, `openbci_help`, web Help + `/help?doc=…` deep links from `/dive`.
+- **Full Dive UI** at `/dive`: persona cards, pit-lane telemetry meters (CALM/FOCUS/HYPE), helmet ring from live WebSocket bands.
+- **`openbci_fantasy`** MCP tool: `list_personas`, `get_session`, `set_session`, `launch_dive` (synthetic fallback when Cyton/Galea absent).
+- REST: `/api/fantasy/personas`, `/api/fantasy/session`, `/api/fantasy/launch`; resource `openbci://fantasy/session` (persisted in `~/.openbci-mcp/persona.json`).
+- `/api/status` now includes `fantasy` session and `last_band_power` (feeds `fusion_host_loop.py`).
+
 ## 0.1.1 — 2026-12-05 (fantasy + promotion)
 
 - Capabilities schema v2: modalities, electrode systems, fantasy personas, LSL/arXiv integration hints (`board_catalog.py`, `openbci://boards/capabilities`).

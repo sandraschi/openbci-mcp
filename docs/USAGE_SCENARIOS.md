@@ -9,7 +9,8 @@ What do you want?
 │
 ├─ Calm / focus / meditation feedback     → NEUROFEEDBACK.md
 ├─ Look cool while wearing sensors        → WEARABLE_STYLING.md
-├─ Meme demo / pit lane / skullcap opera   → FANTASY_FULL_TILT.md (openbci_help fantasy)
+├─ Meme demo / pit lane / skullcap opera   → FANTASY_FULL_TILT.md (openbci_help fantasy) + /dive
+├─ Think about real Full Dive futures      → FULL_DIVE_NORTH_STAR.md + FULL_DIVE_IMPLICATIONS.md
 ├─ VR, art, lights, music reacts to brain → VR_CREATIVE.md + OSC_INTEGRATION.md
 ├─ Move cursor / click / assistive UI     → BCI_CONTROL.md + LSL_CLASSIFIER_GLUE.md
 ├─ Combine fist/wrist + brain signals     → HYBRID_EMG_EEG.md

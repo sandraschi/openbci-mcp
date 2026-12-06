@@ -26,8 +26,8 @@ Run capture helper: `powershell -File scripts/promo/sixty-second-synthetic.ps1`
 1. **0-10s** — Browser: disconnected dashboard hero.
 2. **10-25s** — Terminal: promo script stages 1-3 (connect synthetic, stream, band power).
 3. **25-40s** — Browser: connected + WebSocket trace moving (start backend first).
-4. **40-50s** — Help page open **Fantasy full tilt** doc (optional laugh).
-5. **50-60s** — End card: ports 10758/10759 + `openbci_help(operation='fantasy')`.
+4. **40-50s** — **Full Dive** page http://127.0.0.1:10758/dive — Enter dive on synthetic prophet, meters move.
+5. **50-60s** — End card: ports 10758/10759 + `openbci_fantasy(operation='launch_dive')`.
 
 Backend for dashboard capture:
 

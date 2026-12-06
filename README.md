@@ -1,7 +1,7 @@
 # openbci-mcp
 
 **Read your mind** — FastMCP server and dashboard for **OpenBCI** via **BrainFlow**.
-*Terms: mind within 2 cm of electrodes; Morse optional; gel sold separately.*
+*Full Dive like Kirito (SAO nod, jocular — this is EEG, not NerveGear). Gel sold separately.*
 No hardware yet? Run the [60s synthetic demo](docs/PROMO_DEMO.md): `powershell -File scripts/promo/sixty-second-synthetic.ps1`
 
 FastMCP MCP server and web dashboard for **OpenBCI** hardware via **BrainFlow**.
@@ -30,7 +30,7 @@ React 19 + Vite + TailwindCSS + react-router dashboard (`web_sota/`), Tauri 2 na
 | `openbci_export` | streamer_add, streamer_file, streamer_multicast |
 | `openbci_trigger` | send_osc, list_rules, add_rule, remove_rule, evaluate, history, fire_test |
 | `agentic_openbci_workflow` | multi-step sampling workflow |
-| `openbci_help` | overview, quickstart, ports, fantasy, cyton_checklist, capabilities_guide |
+| `openbci_help` | overview, quickstart, ports, fantasy, cyton_checklist, capabilities_guide, full_dive_north_star, full_dive_implications |
 | `openbci_shutdown` | graceful shutdown |
 
 Every tool returns `{success, message, ...}`. Trigger timing is a fixed 10 Hz hop —
@@ -95,6 +95,8 @@ Backend 10759 (REST + MCP HTTP `/mcp` + WebSocket), frontend 10758. OSC out 127.
 |-------|--------|
 | [Onboarding](docs/ONBOARDING.md) | First run, synthetic probe, pitfalls |
 | [Fantasy full tilt](docs/FANTASY_FULL_TILT.md) | Skullcap opera, personas, honest footer |
+| [Full Dive north star](docs/FULL_DIVE_NORTH_STAR.md) | Gearhead paths, hype vs papers |
+| [Full Dive implications](docs/FULL_DIVE_IMPLICATIONS.md) | Essay when real dive exists (logout yes; death-game no) |
 | [First Cyton session](docs/FIRST_CYTON_SESSION.md) | Real hardware checklist |
 | [Sensor capabilities](docs/SENSOR_CAPABILITIES.md) | Caps, Galea modalities, schema v2 |
 | [LSL / classifier glue](docs/LSL_CLASSIFIER_GLUE.md) | Host-side decoding, example loop |

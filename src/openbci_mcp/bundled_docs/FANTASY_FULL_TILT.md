@@ -8,6 +8,21 @@ Read the terms aloud before every demo:
 
 Laugh with the niche, not at the person wearing gel in their hair.
 
+## Full Dive (jocular anime sense)
+
+In *Sword Art Online*, **Full Dive** is the VR rig that pulls the user all the way in — and **Kirito the Black Swordsman** is the poster child for living there. We stole the button label for `/dive` because GitHub deserves one honest joke per repo.
+
+**Our Full Dive:** BrainFlow stream + skullcap theatre + OSC to your actual room. **Not included:** NerveGear, Aincrad, dual-wielding, permadeath, Kayaba Akihiko. **Included:** a logout that is `disconnect()` and a boss fight that is dry electrodes.
+
+> Kirito dual-wields swords. You dual-wield **alpha** and **beta**. Both look fierce in a 30-second GIF.
+
+Persona `black_swordsman_stand_in` exists for demos where someone in chat says "is this like SAO?" — answer "spiritually, minus the FDA implications."
+
+**Long-form docs (read before you promise the future):**
+
+- [FULL_DIVE_NORTH_STAR.md](FULL_DIVE_NORTH_STAR.md) — gearhead paths, hype vs papers, what we build today.
+- [FULL_DIVE_IMPLICATIONS.md](FULL_DIVE_IMPLICATIONS.md) — society, ethics, and security when real Full Dive exists (logout assumed; no death-game trope).
+
 ## Choose your persona (all in `openbci://boards/capabilities`)
 
 | Persona | Board | Look | Punchline |
@@ -15,8 +30,9 @@ Laugh with the niche, not at the person wearing gel in their hair.
 | **pit_lane_oracle** | Cyton + Ultracortex Mark IV | Cyan LED spine, hip pack, fan on alpha | "Lap time is a band-power problem." |
 | **galea_neon_director** | Galea / Neon | Untethered multimodal supervillain | "One headset, six modalities, zero excuses for misaligned timestamps." |
 | **synthetic_prophet** | Synthetic | Full cosplay, zero COM ports | "Indistinguishable from magic until someone asks for impedance checks." |
+| **black_swordsman_stand_in** | Synthetic | Black coat optional | "Full Dive like Kirito; logout button included." |
 
-Pick a persona, then run the honest checklist in [FIRST_CYTON_SESSION.md](FIRST_CYTON_SESSION.md) when metal arrives.
+Pick a persona on **http://127.0.0.1:10758/dive** (Full Dive) or `openbci_fantasy(operation='launch_dive')`, then run [FIRST_CYTON_SESSION.md](FIRST_CYTON_SESSION.md) when metal arrives.
 
 ## Act I — Pit lane telemetry (Cyton + cap)
 

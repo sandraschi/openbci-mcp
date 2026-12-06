@@ -1,2 +1,2 @@
-openbci-mcp: Read-your-mind OpenBCI MCP (BrainFlow). Capabilities schema v2 + fantasy docs lane. Promo: scripts/promo/sixty_second_synthetic.py. Ports 10758/10759.
+openbci-mcp: Read-your-mind OpenBCI MCP (BrainFlow). Capabilities schema v2 + fantasy/Full Dive docs (FANTASY_FULL_TILT, FULL_DIVE_NORTH_STAR, FULL_DIVE_IMPLICATIONS). Promo: scripts/promo/sixty_second_synthetic.py. Ports 10758/10759.
 Full reference: llms-full.txt

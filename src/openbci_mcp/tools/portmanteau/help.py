@@ -54,8 +54,10 @@ TOOL_CATALOG = [
             "fantasy",
             "cyton_checklist",
             "capabilities_guide",
+            "full_dive_north_star",
+            "full_dive_implications",
         ],
-        "description": "Discovery, fantasy lane, and capability docs",
+        "description": "Discovery, fantasy lane, Full Dive essays, and capability docs",
     },
     {
         "name": "openbci_shutdown",
@@ -85,6 +87,8 @@ async def openbci_help(
             "fantasy",
             "cyton_checklist",
             "capabilities_guide",
+            "full_dive_north_star",
+            "full_dive_implications",
         ],
         Field(description="Help section to display."),
     ] = "overview",
@@ -99,6 +103,8 @@ async def openbci_help(
     - fantasy: Full-tilt persona doc (humor lane + honest substrate).
     - cyton_checklist: First real Cyton session steps.
     - capabilities_guide: Sensor/capability reference summary.
+    - full_dive_north_star: Hype vs papers, paths toward SAO-style dive (gearhead doc).
+    - full_dive_implications: Essay on society/ethics when Full Dive exists (no death-game trope).
 
     ## Return Format
     ``{"success": True, "message": str, "markdown": str, "tools": [...]}``.
@@ -151,13 +157,21 @@ async def openbci_help(
             }
         )
 
+    if operation == "full_dive_north_star":
+        text = _read_doc("FULL_DIVE_NORTH_STAR.md")
+        return ToolResult(content={"success": True, "message": "Full Dive north star", "markdown": text})
+
+    if operation == "full_dive_implications":
+        text = _read_doc("FULL_DIVE_IMPLICATIONS.md")
+        return ToolResult(content={"success": True, "message": "Full Dive implications essay", "markdown": text})
+
     text = (
         "# openbci-mcp\n\n"
         "BrainFlow-backed MCP server for OpenBCI Cyton, Ganglion, Galea, synthetic, and streaming boards.\n\n"
         "## Tools\n"
         + "\n".join(f"- **{t['name']}**: {t['description']} ({', '.join(t['operations'])})" for t in TOOL_CATALOG)
         + "\n\n## Help ops\n"
-        "- fantasy, cyton_checklist, capabilities_guide\n"
+        "- fantasy, cyton_checklist, capabilities_guide, full_dive_north_star, full_dive_implications\n"
         "- Resource: openbci://boards/capabilities (schema v2)\n\n## Env\n"
         "- OPENBCI_SERIAL_PORT, OPENBCI_BOARD_ID, OPENBCI_MCP_PORT\n"
     )

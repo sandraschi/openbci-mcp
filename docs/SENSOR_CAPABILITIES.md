@@ -28,7 +28,7 @@ Full list including `pairs_with_board_keys` and URLs is in the JSON resource.
 
 ## Fantasy personas (docs lane only)
 
-Personas bundle taglines, suggested OSC prefixes, and demo scripts. They do **not** enable extra firmware features. See [FANTASY_FULL_TILT.md](FANTASY_FULL_TILT.md).
+Personas bundle taglines, suggested OSC prefixes, and demo scripts. They do **not** enable extra firmware features. See [FANTASY_FULL_TILT.md](FANTASY_FULL_TILT.md). Long-form Full Dive: [FULL_DIVE_NORTH_STAR.md](FULL_DIVE_NORTH_STAR.md), [FULL_DIVE_IMPLICATIONS.md](FULL_DIVE_IMPLICATIONS.md).
 
 ## Integration block
 

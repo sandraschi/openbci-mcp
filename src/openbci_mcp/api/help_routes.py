@@ -32,6 +32,8 @@ DOC_INDEX: dict[str, str] = {
     "lsl_glue": "LSL_CLASSIFIER_GLUE.md",
     "sensor_caps": "SENSOR_CAPABILITIES.md",
     "promo": "PROMO_DEMO.md",
+    "full_dive_north_star": "FULL_DIVE_NORTH_STAR.md",
+    "full_dive_implications": "FULL_DIVE_IMPLICATIONS.md",
 }
 
 
@@ -81,6 +83,8 @@ async def api_help_index(_: Request) -> JSONResponse:
                 "lsl_glue": "LSL and classifier glue",
                 "sensor_caps": "Sensor capabilities reference",
                 "promo": "60s demo shot list (Phase 2)",
+                "full_dive_north_star": "Full Dive north star (gearheads)",
+                "full_dive_implications": "Full Dive implications essay",
             },
             "webapp_port": 10758,
             "backend_port": 10759,

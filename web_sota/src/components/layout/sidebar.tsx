@@ -7,6 +7,7 @@ import {
   Network,
   ScrollText,
   Settings2,
+  Skull,
   Wrench,
   Zap,
 } from "lucide-react";
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/dive", label: "Full Dive", icon: Skull },
   { to: "/triggers", label: "Triggers", icon: Zap },
   { to: "/tools", label: "Tools", icon: Wrench },
   { to: "/logs", label: "Logs", icon: ScrollText },

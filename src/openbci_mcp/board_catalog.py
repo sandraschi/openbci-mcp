@@ -137,6 +137,15 @@ FANTASY_PERSONAS: list[dict[str, Any]] = [
         "osc_address_prefix": "/bci/demo/",
         "demo_script": "openbci_board probe/connect synthetic; triggers to Resonite before hardware budget exists.",
     },
+    {
+        "key": "black_swordsman_stand_in",
+        "tagline": "Full Dive like Kirito, except the logout button works and the boss is electrode impedance.",
+        "electrode_system": None,
+        "board_key": "synthetic",
+        "osc_address_prefix": "/bci/aincrad/not/",
+        "demo_script": "SAO nostalgia: launch_dive, watch beta ring glow, remind audience this is not NerveGear.",
+        "anime_nod": "Sword Art Online homage only; OpenBCI/openbci-mcp not affiliated with A-1 Pictures or Reki Kawahara.",
+    },
 ]
 
 INTEGRATION_HINTS: dict[str, Any] = {
@@ -158,6 +167,12 @@ INTEGRATION_HINTS: dict[str, Any] = {
         "default_host": "127.0.0.1",
         "default_port": 9000,
         "trigger_hop_hz": 10,
+    },
+    "full_dive_docs": {
+        "north_star": "docs/FULL_DIVE_NORTH_STAR.md",
+        "implications_essay": "docs/FULL_DIVE_IMPLICATIONS.md",
+        "fantasy_lane": "docs/FANTASY_FULL_TILT.md",
+        "help_ops": ["full_dive_north_star", "full_dive_implications", "fantasy"],
     },
     "recommended_papers": [
         {

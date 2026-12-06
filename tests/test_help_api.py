@@ -16,6 +16,12 @@ def test_help_index_and_doc() -> None:
     assert "overview" in body["docs"]
     assert "fantasy" in body["docs"]
     assert "sensor_caps" in body["docs"]
+    assert "full_dive_north_star" in body["docs"]
+    assert "full_dive_implications" in body["docs"]
+
+    essay = client.get("/api/help/full_dive_implications")
+    assert essay.status_code == 200
+    assert "logout" in essay.json()["markdown"].lower()
 
     doc = client.get("/api/help/overview")
     assert doc.status_code == 200

@@ -3,6 +3,7 @@ import { AppLayout } from "@/components/layout/app-layout";
 import { Apps } from "@/pages/apps";
 import { Chat } from "@/pages/chat";
 import { Dashboard } from "@/pages/dashboard";
+import { Dive } from "@/pages/dive";
 import { Help } from "@/pages/help";
 import { Logs } from "@/pages/logs";
 import { Settings } from "@/pages/settings";
@@ -17,6 +18,7 @@ function App() {
       <AppLayout>
         <Routes>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/dive" element={<Dive />} />
           <Route path="/triggers" element={<Triggers />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/logs" element={<Logs />} />

@@ -50,7 +50,7 @@ export function Triggers() {
   }, [refresh]);
 
   const addRule = async () => {
-    await fetch(API_BASE + "/api/triggers", {
+    await fetch(`${API_BASE}/api/triggers`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ operation: "add_rule", ...form }),
@@ -59,7 +59,7 @@ export function Triggers() {
   };
 
   const removeRule = async (id: string) => {
-    await fetch(API_BASE + "/api/triggers", {
+    await fetch(`${API_BASE}/api/triggers`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ operation: "remove_rule", rule_id: id }),
@@ -68,7 +68,7 @@ export function Triggers() {
   };
 
   const fireTest = async () => {
-    await fetch(API_BASE + "/api/triggers", {
+    await fetch(`${API_BASE}/api/triggers`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ operation: "fire_test", osc_address: "/bci/test", osc_value: 1 }),
