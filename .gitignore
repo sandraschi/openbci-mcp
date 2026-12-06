@@ -37,9 +37,11 @@ reports/
 # Claude Desktop bundles (build artifacts)
 *.mcpb
 
-# Batch-edit backups (Batch Mutation Safety rule)
+# Batch-edit backups (Batch Mutation Safety — fleet: AGENTS.md §9, GIT_AND_GITHUB.md §1b)
 *.bak
 *.bak.*
+*.bak-*
+*.bak-sync
 
 # Tauri / Rust build output
 native/target/
